@@ -55,12 +55,16 @@ cells.max_slot_size.tooltip=槽位中容纳的最大%s数量。
 cells.slot_size_override.title=最大槽位容量（槽位%d）
 cells.slot_size_override.clear_hint=清空输入框以重置覆盖设置
 cells.slot_size_override.using_global=全局
+cells.filter_slot.stocking_threshold=在网络达到§a%s§7 %s（§b%sx§7槽位容量）前不进行补货
 cells.filter_slot.hint.left_click_1=§b拿起物品时左键点击§7以设置
 cells.filter_slot.hint.left_click_2=§b未拿起物品时左键点击§7以清除
 cells.filter_slot.hint.right_click=§b右键点击§7以覆盖最大槽位容量
 cells.polling_rate.title=轮询率
 cells.polling_rate.adaptive=轮询率：自适应
 cells.clear_filters=清空过滤项
+tooltip.cells.trigger_poll.title=立即传输所有内容
+tooltip.cells.trigger_poll.desc=立即传输该接口的所有内容
+tooltip.cells.trigger_poll.cards=包括拉取/推送卡片的传输。
 
 # Polling rate - direction-specific
 tooltip.cells.polling_rate.import=输入的固定间隔（0 = 自适应，设置为非零值时以刻为单位）
@@ -97,14 +101,26 @@ tooltip.cells.probe.filters=已配置过滤项：§a%s§r / §a%s§r
 tooltip.cells.probe.filters.import=已配置的%s输入过滤项：§a%s§r / §a%s§r
 tooltip.cells.probe.filters.export=已配置的%s输出过滤项：§a%s§r / §a%s§r
 tooltip.cells.probe.state.enabled=已启用
+tooltip.cells.probe.state.active=§a激活§r
+tooltip.cells.probe.state.inactive=§c未激活§r
 tooltip.cells.probe.state.disabled=已禁用
 tooltip.cells.probe.state.installed=已安装
 tooltip.cells.probe.state.not_installed=未安装
 tooltip.cells.probe.state.none=§c无§r
 tooltip.cells.probe.interface.behavior.import=输入行为：%s
 tooltip.cells.probe.interface.behavior.export=输出行为：%s
+tooltip.cells.probe.interface.stocking_threshold=库存阈值：§b%sx§r槽位容量
 tooltip.cells.probe.interface.behavior.overflow=溢出销毁
+tooltip.cells.probe.interface.redstone=红石状态：%s
+tooltip.cells.probe.interface.redstone.inverted=红石状态（反相）：%s
+tooltip.cells.probe.interface.redstone.import=输入红石状态：%s
+tooltip.cells.probe.interface.redstone.import.inverted=输入红石状态（反相）：%s
+tooltip.cells.probe.interface.redstone.export=输出红石状态：%s
+tooltip.cells.probe.interface.redstone.export.inverted=输出红石状态（反相）：%s
 tooltip.cells.probe.interface.behavior.trash_unselected=过滤销毁
+tooltip.cells.probe.redirect.ready=将未选中项重定向至%s
+tooltip.cells.probe.redirect.buffer=%s源质（%s 类型）堵塞在重定向缓存区
+tooltip.cells.probe.redirect.error=§c%s§r
 tooltip.cells.probe.compacting.summary=公开的样板：§b%s§r，自定义乘数：§a%s§r
 tooltip.cells.probe.subnet_proxy.unpaired_front=§e前端部件未与后端部件配对。
 tooltip.cells.probe.subnet_proxy.unpaired_back=§e后端部件未与前端部件配对。
@@ -124,9 +140,6 @@ tooltip.cells.probe.matching.blacklist=黑名单
 tooltip.cells.clear_filters.import=清除所有过滤槽位。将跳过存有内容的过滤槽位。
 tooltip.cells.clear_filters.export=清除所有过滤项，并将存储的内容发送回网络。
 tooltip.cells.clear_filters.all=清除所有过滤槽位
-tooltip.cells.trigger_poll.title=立即传输所有内容
-tooltip.cells.trigger_poll.desc=立即传输该接口的所有内容
-tooltip.cells.trigger_poll.cards=包括拉取/推送卡片的传输。
 
 # Controls help toggle button
 tooltip.cells.controls_help.show=显示控制帮助
@@ -228,6 +241,8 @@ cells.config.enableConfigurableCells=启用可配置元件
 cells.config.enableConfigurableCells.tooltip=启用可配置存储元件
 
 ## Config: Interfaces
+cells.config.stockingThresholdMultipliers=库存阈值乘数
+cells.config.stockingThresholdMultipliers.tooltip=按循环顺序排列的库存阈值卡乘数。第一档始终为1x。值必须为正整数。
 cells.config.interfaceMaxSlotSizeLimit=接口最大槽位容量限制
 cells.config.interfaceMaxSlotSizeLimit.tooltip=接口的最大槽位容量限制，用于限制玩家可配置的单槽位最大容量。最小值：1，最大值：920亿亿（Long.MAX_VALUE），默认值：21亿（Integer.MAX_VALUE）。
 cells.config.interfaceMaxSlotSizeUseFixedValues=使用固定的最大槽位容量值
@@ -242,6 +257,8 @@ cells.config.useFixedInterfaceTextures=使用静态的接口纹理
 cells.config.useFixedInterfaceTextures.tooltip=为接口方块与部件使用静态纹理。修改后需重启游戏生效。
 cells.config.essentiaContainerBlacklist=源质容器黑名单
 cells.config.essentiaContainerBlacklist.tooltip=要忽略的源质容器方块实体ID列表（例如："thaumcraft:thaumatorium"）。黑名单中的方块实体将不会被检测接口检测到，从而阻止推送与拉取（但玩家仍可与这些方块交互）。使用F3或WAILA/TOP查看方块实体ID。
+cells.config.notifyEssentiaStorageBuses=通知源质存储总线
+cells.config.notifyEssentiaStorageBuses.tooltip=手动向旧版神秘能源的存储总线报告输出缓存区变化。如果总线能正确报告传输并自行轮询外部变化，请禁用。
 
 
 # Compacting Cells
@@ -284,6 +301,15 @@ tooltip.cells.oredict_card.desc=§7允许输入矿物词典等效的物品（例
 item.cells.trash_unselected_card.name=过滤销毁卡
 tooltip.cells.trash_unselected_card.desc=§7销毁不匹配过滤设置的物品
 tooltip.cells.trash_unselected_card.warning=§e警告：该卡没有任何保护措施！请谨慎使用。
+
+# Redirect Unselected Card
+item.cells.redirect_unselected_card.name=过滤重定向卡
+tooltip.cells.redirect_unselected_card.desc=§7将不匹配过滤项的资源重定向到绑定的目标
+tooltip.cells.redirect_unselected_card.unbound=§e右键点击方块以选择目标
+tooltip.cells.redirect_unselected_card.bound=§a目标：%s, %s, %s (维度 %s)
+cells.redirect_unselected_card.error.1=重定向卡：未选择目标
+cells.redirect_unselected_card.error.2=重定向卡：目标不在允许的相邻面
+cells.redirect_unselected_card.error.3=重定向卡：没有兼容的相邻容器
 
 # Equal Distribution Card
 item.cells.equal_distribution_card.1x.name=均分卡（1x）
@@ -588,9 +614,6 @@ cells.configurable_cell.types_capacity_exceeded=类型上限将超出已存储�
 
 # Interface Controls Help
 cells.controls.use_settings=通过调高§b槽位容量§r和§b轮询率§r来获得最佳性能。
-cells.controls.use_cards=§6溢出销毁卡§r和§6过滤销毁卡§r应优先于垃圾桶等其他方案使用。
-cells.controls.capacity_cards=使用§6容量卡§r来增加更多过滤页。
-cells.controls.push_pull_cards=使用§6推送/拉取卡§r实现自动化传输。将接口的轮询率设置为升级卡间隔的整数倍来达成最佳效果。
 cells.controls.memory_card=使用AE2的§6内存卡§r：
 cells.controls.memory_card_sneak=潜行 + 右键点击：保存设置。
 cells.controls.memory_card_filter=潜行 + §b%s§r + 右键点击：保存设置和过滤项。
@@ -672,6 +695,11 @@ tooltip.cells.recovery_container.usage=§b右键点击§8容器以进行转移
 cells.recovery_container.transferred=已转移%d %s
 cells.recovery_container.no_transfer=目标无法接收%s
 
+# Stocking Threshold Card
+item.cells.stocking_threshold_card.name=库存阈值卡（%sx）
+tooltip.cells.stocking_threshold_card.desc=在网络库存达到§b%sx§7槽位容量前不进行补货。
+tooltip.cells.stocking_threshold_card.cycle=对空气右键点击以循环切换乘数。
+
 # Auto-Pull/Push Cards
 item.cells.pull_card.name=自动拉取卡
 item.cells.push_card.name=自动推送卡
@@ -687,11 +715,39 @@ cells.push_pull_card.quantity.title=传输数量
 cells.push_pull_card.quantity.tooltip=每次操作传输的物品/流体等的数量。
 cells.push_pull_card.limit.title=维持相邻容器内容数量：
 cells.push_pull_card.limit.tooltip=在相邻容器中为每种物品/流体等维持的数量（不多不少）。
+cells.pull_card.unselected.title=拉取未选中项
+cells.pull_card.unselected.tooltip=允许拉取卡通过过滤重定向卡拉取未选中的资源。
+tooltip.cells.pull_card.unselected=重定向未选中项已启用：与过滤重定向卡兼容。
+
+# Ratio Control Card
+item.cells.ratio_card.name=比例控制卡
+tooltip.cells.ratio_card.desc=按其编码样板定义的比例推送物品，最多不超过推送数量和本地库存。需要推送卡。
+tooltip.cells.ratio_card.memory=已排除，不参与内存卡的复制
+tooltip.cells.ratio_card.count=样板：%s/%s
+tooltip.cells.ratio_card.shift=按住Shift显示样板
+tooltip.cells.ratio_card.pattern=%s：%s
+tooltip.cells.ratio_card.invalid=无效样板
+tooltip.cells.ratio_card.inactive=%s个样板的输入无效或缺少过滤项
 
 # Insertion Card (Subnet Proxy upgrade)
 item.cells.insertion_card.name=传入卡
 tooltip.cells.insertion_card.desc=§7允许通过子网络代理回传内容（§e确保§7正确配置代理的过滤项！）。此功能用于将内容返回到其存储位置。
 tooltip.cells.type.subnet_proxy=子网络代理
+
+# Interface Upgrade Slots
+tooltip.cells.interface.upgrades.title=允许的升级：
+tooltip.cells.interface.upgrades.ratio=  - §b比例控制卡（最多 %d）§7：按其编码样板定义的比例推送物品，最多不超过推送数量和本地库存。需要推送卡。
+tooltip.cells.interface.upgrades.stocking_threshold=  - §b库存阈值卡（最多 %d）§7：在网络库存达到Nx槽位容量前不会补充槽位。
+tooltip.cells.interface.upgrades.capacity=  - §b容量卡（最多 %d）§7：打开一个包含%d个槽位的新页面。
+tooltip.cells.interface.upgrades.pull.part=  - §b自动拉取卡（最多 %d）§7：自动将面向容器中的已配置内容拉取到内部物品栏。不会触发过滤销毁或溢出销毁。部件形态不与过滤重定向卡配合使用。
+tooltip.cells.interface.upgrades.pull.block=  - §b自动拉取卡（最多 %d）§7：自动将所有相邻容器中的已配置内容拉取到内部物品栏。不会触发过滤销毁或溢出销毁。需要启用重定向未选中项才能工作。
+tooltip.cells.interface.upgrades.push.part=  - §b自动推送卡（最多 %d）§7：自动将内部物品栏中的已配置内容推送到面向容器。
+tooltip.cells.interface.upgrades.push.block=  - §b自动推送卡（最多 %d）§7：自动将内部物品栏中的已配置内容推送到所有相邻容器。
+tooltip.cells.interface.upgrades.overflow=  - §b溢出销毁卡（最多 %d）§7：当接口内部缓存区已满时，销毁送入接口的已配置内容。
+tooltip.cells.interface.upgrades.trash=  - §b过滤销毁卡（最多 %d）§7：销毁送入接口的*任何*未配置内容。§e请谨慎使用！
+tooltip.cells.interface.upgrades.redirect=  - §b过滤重定向卡（最多 %d）§7：将*任何*未配置内容发送到其选定的相邻容器。
+tooltip.cells.interface.upgrades.redstone=  - §b红石卡（最多 %d）§7：仅在接口收到红石信号时执行计划的网络I/O和自动拉取/推送。
+tooltip.cells.interface.upgrades.inverter=  - §b反相卡（最多 %d）§7：反转红石卡的行为，使计划传输仅在没有红石信号时运行。需要红石卡。
 
 # Pull/Push Upgrade Button (interface GUI)
 cells.pull_push_button.disabled=放入%s进行交互
@@ -772,3 +828,33 @@ cells.config.subnetProxyReportUpdateChurn=子网络代理更新频繁报告
 cells.config.subnetProxyReportUpdateChurn.tooltip=启用子网络代理的更新频繁计数器与限流警告日志。禁用后，代理下次收到更新时将清空计数器。
 cells.config.subnetProxyUpdateChurnLogDelay=子网络代理更新频繁日志延迟
 cells.config.subnetProxyUpdateChurnLogDelay.tooltip=启用子网络代理更新频繁报告时，警告日志之间的最短时间（分钟），范围：1-1440
+
+# Interface Scanner
+item.cells.interface_scanner.name=接口资源缺失扫描器
+cells.interface_scanner.title=接口扫描器
+cells.interface_scanner.tooltip=§a右键点击§7ME网络以查看空的输出接口库存，§a右键点击§7空气以重新打开上次的扫描结果
+cells.interface_scanner.no_network=没有可用的ME网络
+cells.interface_scanner.interface=接口
+cells.interface_scanner.scanning=正在扫描接口……
+cells.interface_scanner.empty=没有空的已过滤输出槽位
+cells.interface_scanner.location=[%d, %d, %d] (维度 %d)
+cells.interface_scanner.facing=朝向：%s
+cells.interface_scanner.direction.import=输入
+cells.interface_scanner.direction.export=输出
+cells.interface_scanner.subnets=包含子网络
+cells.interface_scanner.subnets.enabled=§a已启用
+cells.interface_scanner.subnets.disabled=§c已禁用
+cells.interface_scanner.filter.show=§a显示
+cells.interface_scanner.filter.hide=§c隐藏
+cells.interface_scanner.no_scan=该扫描器尚未完成扫描
+cells.interface_scanner.locate=双击以定位
+cells.interface_scanner.different_dimension=接口位于不同维度
+cells.interface_scanner.highlighted=已高亮 [%d, %d, %d] 处的接口
+
+# Profiling
+commands.cells.profile.usage=/cells profile <adaptive|devices|sources> [秒数：1-300，默认为20] | /cells profile stop
+commands.cells.profile.started=开始对已加载维度进行CELLS %s性能分析，持续%s秒。结果将显示在服务器日志中。
+commands.cells.profile.running=已有CELLS性能分析会话正在运行。
+commands.cells.profile.inactive=没有正在运行的CELLS性能分析会话。
+commands.cells.profile.stopping=CELLS性能分析已停止。
+commands.cells.profile.finished=CELLS %s性能分析完成：服务器日志中记录了%s个条目。
